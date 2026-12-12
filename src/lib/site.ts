@@ -1,6 +1,6 @@
 export const site = {
   name: "Pixora",
-  url: "https://pixora.studio",
+  url: "https://pixorauz.vercel.app",
   email: "hello@pixora.studio",
   phone: "+351 213 400 182",
   phoneHref: "tel:+351213400182",
