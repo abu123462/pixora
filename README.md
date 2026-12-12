@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pixora — creative agency website
 
-## Getting Started
+Marketing site for Pixora, a fictional design and engineering studio. Built with
+Next.js (App Router, Cache Components), TypeScript, Tailwind CSS v4, Framer Motion
+and Lucide React.
 
-First, run the development server:
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev        # local development
+npm run lint       # ESLint
+npm run typecheck  # generate route types, then tsc --noEmit
+npm run build      # production build
+npm start          # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app` — routes: `/`, `/services`, `/work`, `/work/[slug]` (6 statically generated case studies), `/about`, `/contact`, plus `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `icon.svg` and `not-found.tsx`.
+- `src/components` — `layout/` (header, footer), `ui/` (Button, Container, PageHero, SectionIntro, Reveal, CtaBand, Logo), and feature folders for home, services, work, about and contact.
+- `src/lib` — all content and logic: `site.ts`, `services.ts`, `projects.ts`, `contact.ts` (validation and submission).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Notes
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The hero's pixel field is a single canvas, throttled to ~30 fps, paused offscreen, and static under `prefers-reduced-motion`.
+- Project covers are generated from each project's palette (`ProjectCover.tsx`), so the portfolio ships no images.
+- The contact form validates on the client. `submitInquiry` in `src/lib/contact.ts` currently resolves locally; point it at a form endpoint or a Server Action to deliver messages.

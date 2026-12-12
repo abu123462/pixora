@@ -1,69 +1,128 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
+import { Hero } from "@/components/home/Hero";
+import { ClientMarquee } from "@/components/home/ClientMarquee";
+import { ServiceRows } from "@/components/home/ServiceRows";
+import { ProjectCard } from "@/components/work/ProjectCard";
+import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { CtaBand } from "@/components/ui/CtaBand";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionIntro } from "@/components/ui/SectionIntro";
+import { projects } from "@/lib/projects";
+import { site } from "@/lib/site";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: { absolute: "Pixora — Design and engineering studio in Lisbon" },
+  description: site.description,
+  alternates: { canonical: "/" },
+};
+
+const featured = projects.slice(0, 4);
+const quote = projects[0].testimonial!;
+
+export default function HomePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "Pixora",
+    url: site.url,
+    email: site.email,
+    telephone: site.phone,
+    description: site.description,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.address[0],
+      postalCode: "1200-066",
+      addressLocality: "Lisboa",
+      addressCountry: "PT",
+    },
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <Hero />
+      <ClientMarquee />
+
+      <section aria-labelledby="services-title" className="pt-28 md:pt-40">
+        <Container>
+          <SectionIntro
+            id="services-title"
+            title="Three disciplines, one team in the same room."
+            lead="Strategy, design and code are made by the same people, so ideas survive the trip from the first sketch to the production build."
+          />
+          <ServiceRows />
+        </Container>
+      </section>
+
+      <section aria-labelledby="work-title" className="pt-28 md:pt-40">
+        <Container>
+          <SectionIntro
+            id="work-title"
+            title="Recent work for teams we admire."
+            lead="A fintech app, a fashion label, a clinic network and a roastery. Each project started with a business problem, not a mood board."
+            action={
+              <ButtonLink href="/work" variant="ghost" icon={<ArrowUpRight className="size-4" aria-hidden="true" />}>
+                View all projects
+              </ButtonLink>
+            }
+          />
+          <div className="grid gap-x-8 gap-y-16 md:grid-cols-12">
+            {featured.map((project, i) => (
+              <Reveal
+                key={project.slug}
+                className={
+                  i % 3 === 0
+                    ? "md:col-span-7"
+                    : i === 1
+                      ? "md:col-span-5 md:mt-32"
+                      : "md:col-span-5"
+                }
+              >
+                <ProjectCard project={project} size={i % 3 === 0 ? "large" : "default"} />
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section aria-label="Client testimonial" className="pt-28 md:pt-40">
+        <Container>
+          <Reveal className="grid gap-10 md:grid-cols-12">
+            <div className="md:col-span-2">
+              <svg viewBox="0 0 48 36" className="w-14 text-violet" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M0 36V22C0 9.5 6.8 2.2 18.4 0l1.8 4.4C13.6 6.6 10.4 10.6 10 16h9v20H0Zm27.8 0V22c0-12.5 6.8-19.8 18.4-22L48 4.4C41.4 6.6 38.2 10.6 37.8 16h9v20h-19Z"
+                />
+              </svg>
+            </div>
+            <figure className="md:col-span-9">
+              <blockquote className="font-display text-display-lg font-medium">
+                <p>{quote.quote}</p>
+              </blockquote>
+              <figcaption className="mt-8 flex items-center gap-4">
+                <span
+                  aria-hidden="true"
+                  className="grid size-12 place-items-center rounded-full bg-[linear-gradient(135deg,var(--color-violet),var(--color-electric))] font-display font-semibold"
+                >
+                  FL
+                </span>
+                <span>
+                  <span className="block font-medium">{quote.name}</span>
+                  <span className="block text-haze">{quote.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </Reveal>
+        </Container>
+      </section>
+
+      <CtaBand />
+    </>
   );
 }
